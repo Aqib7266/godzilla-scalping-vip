@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#08090b">
+  <title>Godzilla Scalping VIP</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="mark">G</span><span>GODZILLA <b>SCALPING VIP</b></span></a>
+  <button id="loginBtn" class="btn btn-outline">Sign in with Google</button>
+  <button id="logoutBtn" class="btn btn-outline hidden">Sign out</button>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="eyebrow">PREMIUM TRADING COMMUNITY</div>
+    <h1>Trade with a <span>clearer plan.</span></h1>
+    <p>Access the Godzilla Scalping VIP member area. Sign in, choose your membership, submit your USDT transaction and wait for admin verification.</p>
+    <a href="#membership" class="btn btn-gold">Explore membership</a>
+    <div class="hero-foot"><span class="pulse"></span> Member access is activated after manual payment approval</div>
+  </section>
+
+  <section class="stats">
+    <div><strong>VIP</strong><small>Member access</small></div>
+    <div><strong>USDT</strong><small>Payment method</small></div>
+    <div><strong>1 month</strong><small>Starting plan</small></div>
+  </section>
+
+  <section id="membership" class="section">
+    <div class="section-head"><div class="eyebrow">MEMBERSHIP</div><h2>Choose your access</h2><p>Select the membership duration that works for you. Access starts after payment approval.</p></div>
+    <div class="plans-grid">
+      <div class="plan-card">
+        <div class="plan-top"><span class="plan-tag">STARTER</span><span class="plan-period">30 DAYS</span></div>
+        <h3>Monthly VIP</h3><p class="plan-desc">30 days of member access.</p>
+        <div class="price"><span>$15</span><small>USDT</small></div>
+        <ul><li>VIP member dashboard</li><li>30-day membership</li><li>Admin-verified access</li></ul>
+        <button class="btn btn-gold full select-plan" data-plan="monthly">Choose Monthly</button>
+      </div>
+      <div class="plan-card featured">
+        <div class="plan-top"><span class="plan-tag">POPULAR</span><span class="plan-period">180 DAYS</span></div>
+        <h3>6 Months VIP</h3><p class="plan-desc">Six months of member access.</p>
+        <div class="price"><span>$60</span><small>USDT</small></div>
+        <ul><li>VIP member dashboard</li><li>180-day membership</li><li>Admin-verified access</li></ul>
+        <button class="btn btn-gold full select-plan" data-plan="six_months">Choose 6 Months</button>
+      </div>
+      <div class="plan-card">
+        <div class="plan-top"><span class="plan-tag">BEST VALUE</span><span class="plan-period">365 DAYS</span></div>
+        <h3>Yearly VIP</h3><p class="plan-desc">One full year of member access.</p>
+        <div class="price"><span>$150</span><small>USDT</small></div>
+        <ul><li>VIP member dashboard</li><li>365-day membership</li><li>Admin-verified access</li></ul>
+        <button class="btn btn-gold full select-plan" data-plan="yearly">Choose Yearly</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="account" class="section account-section">
+    <div class="section-head"><div class="eyebrow">YOUR ACCOUNT</div><h2>Member dashboard</h2><p id="accountHint">Sign in with Google to view your membership and submit a payment.</p></div>
+    <div id="dashboard" class="dashboard hidden">
+      <div class="dash-top"><div><small>SIGNED IN AS</small><h3 id="userEmail">—</h3></div><span id="memberStatus" class="status">NOT ACTIVE</span></div>
+      <div class="dash-grid">
+        <div class="dash-box"><small>MEMBERSHIP</small><strong id="memberPlan">No active plan</strong></div>
+        <div class="dash-box"><small>EXPIRES ON</small><strong id="memberExpiry">—</strong></div>
+      </div>
+      <div class="payment-box">
+        <h3>USDT payment instructions</h3><p id="selectedPlanLabel" class="selected-plan">Selected plan: Monthly VIP — 15 USDT</p>
+        <p>Send the exact plan amount using the network shown below. Sending on the wrong network may result in permanent loss.</p>
+        <div class="wallet-line"><div><small>NETWORK</small><strong id="networkLabel">BEP20 (BSC)</strong></div></div>
+        <div class="wallet-line"><div class="wallet-address"><small>RECEIVING WALLET</small><strong id="walletAddress">Add your wallet address in config.js</strong></div><button id="copyWalletBtn" class="btn btn-outline btn-small">Copy</button></div>
+        <form id="paymentForm">
+          <label>Transaction hash / TxID<input id="txHash" required minlength="8" maxlength="180" placeholder="Paste your transaction ID"></label>
+          <label>Sender wallet address (optional)<input id="senderWallet" maxlength="120" placeholder="Your sending wallet"></label>
+          <label>Payment amount (USDT)<input id="amount" required type="number" min="0.01" step="0.01" readonly></label>
+          <button class="btn btn-gold full" type="submit">Submit for verification</button>
+        </form>
+        <p id="formMessage" class="message"></p>
+      </div>
+      <div class="history-box"><h3>Your payment requests</h3><div id="myRequests" class="request-list">No requests yet.</div></div>
+      <div id="adminPanel" class="history-box hidden">
+        <div class="admin-title"><div><div class="eyebrow">CONTROL ROOM</div><h3>Admin payment approvals</h3></div><button id="refreshAdmin" class="btn btn-outline btn-small">Refresh</button></div>
+        <div id="adminRequests" class="request-list">Loading…</div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><span>© <span id="year"></span> Godzilla Scalping VIP</span><span>Trading involves risk. No profits are guaranteed.</span></footer>
+<div id="toast" class="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
